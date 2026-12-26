@@ -2,12 +2,11 @@ package com.videofetcher.components
 
 import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -29,28 +28,21 @@ fun VideoThumbnailBox(
     isAudio: Boolean = false,
     size: Dp = 80.dp
 ) {
+    val shape = RoundedCornerShape(10.dp)
     Box(
         modifier = Modifier
             .size(size)
-            .clip(RoundedCornerShape(8.dp))
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)),
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .border(1.dp, MaterialTheme.colorScheme.outline, shape),
         contentAlignment = Alignment.Center
     ) {
-        if (isAudio) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_earphone),
-                contentDescription = "No Thumbnail",
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                modifier = Modifier.size((size.value * 0.4f).dp)
-            )
-        } else {
-            Icon(
-                imageVector = Icons.Filled.PlayArrow,
-                contentDescription = "No Thumbnail",
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                modifier = Modifier.size((size.value * 0.4f).dp)
-            )
-        }
+        Icon(
+            painter = painterResource(id = if (isAudio) R.drawable.hi_headphones else R.drawable.hi_play),
+            contentDescription = "No Thumbnail",
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size((size.value * 0.36f).dp)
+        )
 
         val hasData = when (imageData) {
             is String -> imageData.isNotBlank()

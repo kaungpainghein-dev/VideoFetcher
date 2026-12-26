@@ -6,9 +6,6 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -177,7 +174,7 @@ fun VideoDownloaderUI(
         Scaffold(
             bottomBar = {
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                     NavigationBar(
                         containerColor = MaterialTheme.colorScheme.surface,
                         modifier = Modifier.height(64.dp),
@@ -187,29 +184,29 @@ fun VideoDownloaderUI(
                             selectedIconColor = MaterialTheme.colorScheme.primary,
                             selectedTextColor = MaterialTheme.colorScheme.primary,
                             indicatorColor = Color.Transparent,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                         )
 
                         NavigationBarItem(
                             selected = currentTab == AppTab.HOME,
                             onClick = { currentTab = AppTab.HOME },
-                            icon = { Icon(Icons.Filled.Home, "Home") },
-                            label = { Text("Home", fontWeight = if (currentTab == AppTab.HOME) FontWeight.Bold else FontWeight.Normal) },
+                            icon = { Icon(painterResource(id = R.drawable.hi_home), "Home", modifier = Modifier.size(22.dp), tint = LocalContentColor.current) },
+                            label = { Text("Home", style = MaterialTheme.typography.labelSmall, fontWeight = if (currentTab == AppTab.HOME) FontWeight.SemiBold else FontWeight.Normal) },
                             colors = navItemColors
                         )
                         NavigationBarItem(
                             selected = currentTab == AppTab.FILES,
                             onClick = { currentTab = AppTab.FILES },
-                            icon = { Icon(painterResource(id = R.drawable.ic_folder), "Files", modifier = Modifier.size(24.dp), tint = LocalContentColor.current) },
-                            label = { Text("Files", fontWeight = if (currentTab == AppTab.FILES) FontWeight.Bold else FontWeight.Normal) },
+                            icon = { Icon(painterResource(id = R.drawable.hi_folder), "Files", modifier = Modifier.size(22.dp), tint = LocalContentColor.current) },
+                            label = { Text("Files", style = MaterialTheme.typography.labelSmall, fontWeight = if (currentTab == AppTab.FILES) FontWeight.SemiBold else FontWeight.Normal) },
                             colors = navItemColors
                         )
                         NavigationBarItem(
                             selected = currentTab == AppTab.SETTINGS,
                             onClick = { currentTab = AppTab.SETTINGS },
-                            icon = { Icon(Icons.Filled.Settings, "Settings") },
-                            label = { Text("Settings", fontWeight = if (currentTab == AppTab.SETTINGS) FontWeight.Bold else FontWeight.Normal) },
+                            icon = { Icon(painterResource(id = R.drawable.hi_settings), "Settings", modifier = Modifier.size(22.dp), tint = LocalContentColor.current) },
+                            label = { Text("Settings", style = MaterialTheme.typography.labelSmall, fontWeight = if (currentTab == AppTab.SETTINGS) FontWeight.SemiBold else FontWeight.Normal) },
                             colors = navItemColors
                         )
                     }
