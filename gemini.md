@@ -45,6 +45,7 @@ The app acts as a robust **Download Manager**, capable of downloading multiple v
 ### Build & CI/CD
 
 - **`build.gradle.kts`**: Setup for Kotlin 17, target SDK 34, and Compose. Implements ABI splitting (`armeabi-v7a`, `arm64-v8a`) to drastically reduce APK sizes (from ~200MB down to ~50MB).
+- **Local Build Script (`manual.bat`)**: Uses `C:\Users\AnyaWalker\Desktop\AndriodStudioCLI` (`android-sdk`, `gradle-8.7\bin\gradle.bat`, `platform-tools\adb.exe`) and `C:/Program Files/Amazon Corretto/jdk21.0.13_1` for setup, debug/release builds (with `-x lintVitalRelease -x lintVitalAnalyzeRelease`), clean, uninstall, and split-APK install.
 - **GitHub Actions (`main.yml`)**: Automated pipeline to build debug APKs and upload the split ABI APKs as artifacts on every push to the `main` branch.
 
 ## Key Libraries Used

@@ -1,22 +1,14 @@
 package com.videofetcher.feature.home.ui
 
-import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -24,18 +16,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.videofetcher.manager.DownloadManager.DownloadState
 import com.videofetcher.util.DownloadType
 import com.videofetcher.manager.DownloadManager.EngineState
@@ -89,17 +75,16 @@ fun HomeContent(
         Text(
             text = "VIDEO FETCHER",
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(bottom = 48.dp)
+            modifier = Modifier.padding(bottom = 32.dp)
         )
         
-        val inputContainerColor = if (isReady) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)
+        val inputContainerColor = if (isReady) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant
         
         OutlinedTextField(
             value = url,
             onValueChange = onUrlChange,
-            placeholder = { Text("Paste video link here...", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)) },
+            placeholder = { Text("Paste video link here...", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) },
             trailingIcon = {
                 if (url.isEmpty()) {
                     IconButton(
@@ -109,18 +94,28 @@ fun HomeContent(
                         },
                         enabled = isReady
                     ) {
-                        Icon(painterResource(id = R.drawable.ic_content_paste), contentDescription = "Paste URL", tint = if (isReady) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f))
+                        Icon(
+                            painterResource(id = R.drawable.hi_paste),
+                            contentDescription = "Paste URL",
+                            modifier = Modifier.size(20.dp),
+                            tint = if (isReady) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                        )
                     }
                 } else {
                     IconButton(
                         onClick = { onUrlChange("") },
                         enabled = isReady
                     ) {
-                        Icon(Icons.Filled.Clear, contentDescription = "Clear URL", tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (isReady) 0.5f else 0.3f))
+                        Icon(
+                            painterResource(id = R.drawable.hi_cancel),
+                            contentDescription = "Clear URL",
+                            modifier = Modifier.size(20.dp),
+                            tint = if (isReady) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                        )
                     }
                 }
             },
-            textStyle = LocalTextStyle.current.copy(fontSize = 14.sp),
+            textStyle = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             enabled = isReady,
@@ -128,15 +123,15 @@ fun HomeContent(
                 focusedContainerColor = inputContainerColor, 
                 unfocusedContainerColor = inputContainerColor, 
                 disabledContainerColor = inputContainerColor,
-                focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), 
-                unfocusedBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f), 
-                disabledBorderColor = Color.Transparent,
-                disabledTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                focusedBorderColor = MaterialTheme.colorScheme.primary, 
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline, 
+                disabledBorderColor = MaterialTheme.colorScheme.outline,
+                disabledTextColor = MaterialTheme.colorScheme.onSurfaceVariant
             ),
             shape = RoundedCornerShape(12.dp)
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         AnimatedVisibility(visible = isResolutionSelectionEnabled && (videoInfoState is VideoInfoState.Success || videoInfoState is VideoInfoState.Error)) {
             Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
@@ -146,12 +141,16 @@ fun HomeContent(
                     }
                     is VideoInfoState.Success -> {
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Column(modifier = Modifier.padding(12.dp)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                Row(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
                                     VideoThumbnailBox(
                                         imageData = state.thumbnailUrl,
                                         isAudio = false,
@@ -159,110 +158,121 @@ fun HomeContent(
                                     )
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column(modifier = Modifier.weight(1f)) {
-                                        Text(text = state.title, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), maxLines = 2, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
+                                        Text(
+                                            text = state.title,
+                                            style = MaterialTheme.typography.titleSmall,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
                                         Spacer(modifier = Modifier.height(4.dp))
-                                        Text(text = state.duration, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
+                                        Text(
+                                            text = state.duration,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
                                     }
                                 }
-                                Spacer(modifier = Modifier.height(16.dp))
 
-                                var downloadType by remember(videoInfoState) {
-                                    mutableStateOf(
-                                        if (selectedFormat.contains("Audio", ignoreCase = true)) DownloadType.AUDIO else DownloadType.VIDEO
-                                    )
-                                }
+                                Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
+                                    var downloadType by remember(videoInfoState) {
+                                        mutableStateOf(
+                                            if (selectedFormat.contains("Audio", ignoreCase = true)) DownloadType.AUDIO else DownloadType.VIDEO
+                                        )
+                                    }
 
-                                val videoFormats = state.formats.filter { !it.contains("Audio", ignoreCase = true) }
-                                val audioFormats = state.formats.filter { it.contains("Audio", ignoreCase = true) }
+                                    val videoFormats = state.formats.filter { !it.contains("Audio", ignoreCase = true) }
+                                    val audioFormats = state.formats.filter { it.contains("Audio", ignoreCase = true) }
 
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                                ) {
-                                    Surface(
-                                        onClick = {
-                                            downloadType = DownloadType.VIDEO
-                                            val firstVideo = videoFormats.firstOrNull() ?: "Best Quality"
-                                            onFormatChange(firstVideo)
-                                        },
-                                        shape = RoundedCornerShape(12.dp),
-                                        color = if (downloadType == DownloadType.VIDEO) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                        border = if (downloadType == DownloadType.VIDEO) null else BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
-                                        modifier = Modifier.weight(1f)
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
-                                        Row(
-                                            modifier = Modifier.padding(vertical = 8.dp),
-                                            horizontalArrangement = Arrangement.Center,
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(id = R.drawable.ic_video),
-                                                contentDescription = null,
-                                                modifier = Modifier.size(16.dp),
-                                                tint = if (downloadType == DownloadType.VIDEO) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Spacer(modifier = Modifier.width(8.dp))
-                                            Text(
-                                                text = "Video",
-                                                color = if (downloadType == DownloadType.VIDEO) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
-                                            )
-                                        }
-                                    }
-
-                                    Surface(
-                                        onClick = {
-                                            downloadType = DownloadType.AUDIO
-                                            val firstAudio = audioFormats.firstOrNull() ?: "Audio (MP3) - High Quality"
-                                            onFormatChange(firstAudio)
-                                        },
-                                        shape = RoundedCornerShape(12.dp),
-                                        color = if (downloadType == DownloadType.AUDIO) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                        border = if (downloadType == DownloadType.AUDIO) null else BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
-                                        modifier = Modifier.weight(1f)
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(vertical = 8.dp),
-                                            horizontalArrangement = Arrangement.Center,
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(id = R.drawable.ic_music),
-                                                contentDescription = null,
-                                                modifier = Modifier.size(16.dp),
-                                                tint = if (downloadType == DownloadType.AUDIO) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Spacer(modifier = Modifier.width(8.dp))
-                                            Text(
-                                                text = "Audio Only",
-                                                color = if (downloadType == DownloadType.AUDIO) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
-                                            )
-                                        }
-                                    }
-                                }
-
-                                Spacer(modifier = Modifier.height(12.dp))
-
-                                val visibleFormats = if (downloadType == DownloadType.VIDEO) videoFormats else audioFormats
-
-                                LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    items(visibleFormats) { format ->
-                                        val isSelected = selectedFormat == format
                                         Surface(
-                                            onClick = { onFormatChange(format) },
-                                            shape = RoundedCornerShape(16.dp),
-                                            color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                            border = if (isSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
-                                            modifier = Modifier.defaultMinSize(minWidth = 64.dp)
+                                            onClick = {
+                                                downloadType = DownloadType.VIDEO
+                                                val firstVideo = videoFormats.firstOrNull() ?: "Best Quality"
+                                                onFormatChange(firstVideo)
+                                            },
+                                            shape = RoundedCornerShape(10.dp),
+                                            color = if (downloadType == DownloadType.VIDEO) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                            border = if (downloadType == DownloadType.VIDEO) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                            modifier = Modifier.weight(1f)
                                         ) {
-                                            Text(
-                                                text = format,
-                                                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium),
-                                                textAlign = TextAlign.Center,
-                                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                                            )
+                                            Row(
+                                                modifier = Modifier.padding(vertical = 10.dp),
+                                                horizontalArrangement = Arrangement.Center,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Icon(
+                                                    painter = painterResource(id = R.drawable.hi_video),
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(16.dp),
+                                                    tint = if (downloadType == DownloadType.VIDEO) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                                                )
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                                Text(
+                                                    text = "Video",
+                                                    color = if (downloadType == DownloadType.VIDEO) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                                    style = MaterialTheme.typography.labelMedium
+                                                )
+                                            }
+                                        }
+
+                                        Surface(
+                                            onClick = {
+                                                downloadType = DownloadType.AUDIO
+                                                val firstAudio = audioFormats.firstOrNull() ?: "Audio (MP3) - High Quality"
+                                                onFormatChange(firstAudio)
+                                            },
+                                            shape = RoundedCornerShape(10.dp),
+                                            color = if (downloadType == DownloadType.AUDIO) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                            border = if (downloadType == DownloadType.AUDIO) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                            modifier = Modifier.weight(1f)
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(vertical = 10.dp),
+                                                horizontalArrangement = Arrangement.Center,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Icon(
+                                                    painter = painterResource(id = R.drawable.hi_music),
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(16.dp),
+                                                    tint = if (downloadType == DownloadType.AUDIO) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                                                )
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                                Text(
+                                                    text = "Audio Only",
+                                                    color = if (downloadType == DownloadType.AUDIO) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                                    style = MaterialTheme.typography.labelMedium
+                                                )
+                                            }
+                                        }
+                                    }
+
+                                    Spacer(modifier = Modifier.height(12.dp))
+
+                                    val visibleFormats = if (downloadType == DownloadType.VIDEO) videoFormats else audioFormats
+
+                                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        items(visibleFormats) { format ->
+                                            val isSelected = selectedFormat == format
+                                            Surface(
+                                                onClick = { onFormatChange(format) },
+                                                shape = CircleShape,
+                                                color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                                border = if (isSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                                modifier = Modifier.defaultMinSize(minWidth = 64.dp)
+                                            ) {
+                                                Text(
+                                                    text = format,
+                                                    color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium),
+                                                    textAlign = TextAlign.Center,
+                                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -278,31 +288,31 @@ fun HomeContent(
             Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                 Text(
                     text = "Download Format",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                    modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 2.dp, bottom = 8.dp)
                 )
                 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     val isVideoSelected = selectedLightningFormat == "Best Quality"
                     
                     Surface(
                         onClick = { onLightningFormatChange("Best Quality") },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = if (isVideoSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                        border = if (isVideoSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
+                        border = if (isVideoSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                         modifier = Modifier.weight(1f)
                     ) {
                         Row(
-                            modifier = Modifier.padding(vertical = 8.dp),
+                            modifier = Modifier.padding(vertical = 10.dp),
                             horizontalArrangement = Arrangement.Center,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.ic_video),
+                                painter = painterResource(id = R.drawable.hi_video),
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
                                 tint = if (isVideoSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
@@ -311,25 +321,25 @@ fun HomeContent(
                             Text(
                                 text = "Video (Best)",
                                 color = if (isVideoSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+                                style = MaterialTheme.typography.labelMedium
                             )
                         }
                     }
 
                     Surface(
                         onClick = { onLightningFormatChange("Audio (MP3) - High Quality") },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = if (!isVideoSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                        border = if (!isVideoSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
+                        border = if (!isVideoSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                         modifier = Modifier.weight(1f)
                     ) {
                         Row(
-                            modifier = Modifier.padding(vertical = 8.dp),
+                            modifier = Modifier.padding(vertical = 10.dp),
                             horizontalArrangement = Arrangement.Center,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.ic_music),
+                                painter = painterResource(id = R.drawable.hi_music),
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
                                 tint = if (!isVideoSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
@@ -338,7 +348,7 @@ fun HomeContent(
                             Text(
                                 text = "Audio (MP3)",
                                 color = if (!isVideoSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+                                style = MaterialTheme.typography.labelMedium
                             )
                         }
                     }
@@ -360,6 +370,8 @@ fun HomeContent(
             label = "alpha"
         )
 
+        Spacer(modifier = Modifier.height(8.dp))
+
         Button(
             onClick = {
                 if (isResolutionSelectionEnabled && needsAnalysis) {
@@ -375,50 +387,53 @@ fun HomeContent(
                     }
                 }
             },
-            modifier = Modifier.fillMaxWidth().height(52.dp),
+            modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary, 
                 contentColor = MaterialTheme.colorScheme.onPrimary,
-                disabledContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+                disabledContainerColor = MaterialTheme.colorScheme.outline,
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
             ),
-            shape = RoundedCornerShape(12.dp), 
+            shape = CircleShape,
+            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp, pressedElevation = 0.dp),
             enabled = url.isNotBlank() && isReady && (!isResolutionSelectionEnabled || !isFetching)
         ) {
             if (isResolutionSelectionEnabled && isFetching) {
-                CircularProgressIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
+                CircularProgressIndicator(modifier = Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
                 Spacer(modifier = Modifier.width(12.dp))
-                Text(fetchingTexts[fetchingTextIndex], style = MaterialTheme.typography.titleMedium, modifier = Modifier.alpha(pulseAlpha))
+                Text(fetchingTexts[fetchingTextIndex], style = MaterialTheme.typography.titleSmall, modifier = Modifier.alpha(pulseAlpha))
             } else if (isResolutionSelectionEnabled && needsAnalysis) {
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp))
+                Text("Next", style = MaterialTheme.typography.titleSmall)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Next", style = MaterialTheme.typography.titleMedium)
+                Icon(painterResource(id = R.drawable.hi_arrow_right), contentDescription = null, modifier = Modifier.size(18.dp))
             } else {
-                Icon(painterResource(id = R.drawable.ic_download), contentDescription = null, modifier = Modifier.size(20.dp))
+                Icon(painterResource(id = R.drawable.hi_download), contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Download", style = MaterialTheme.typography.titleMedium)
+                Text("Download", style = MaterialTheme.typography.titleSmall)
             }
         }
 
-        Spacer(modifier = Modifier.height(48.dp))
+        Spacer(modifier = Modifier.height(36.dp))
 
         Text(
             text = "Active Queue",
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
+        Spacer(modifier = Modifier.height(8.dp))
+
         LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f), contentPadding = PaddingValues(bottom = 16.dp)) {
             if (engineState is EngineState.Initializing) {
-                item { InitializingCard(); Spacer(modifier = Modifier.height(16.dp)) }
+                item { Spacer(modifier = Modifier.height(16.dp)); InitializingCard(); Spacer(modifier = Modifier.height(16.dp)) }
             } else if (engineState is EngineState.Error) {
-                item { ErrorCard(engineState.message); Spacer(modifier = Modifier.height(16.dp)) }
+                item { Spacer(modifier = Modifier.height(16.dp)); ErrorCard(engineState.message); Spacer(modifier = Modifier.height(16.dp)) }
             }
 
             if (isReady && activeDownloads.isEmpty() && engineState !is EngineState.Initializing && engineState !is EngineState.Error) {
                 item {
                     Text(
                         text = "No downloads yet.",
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center,
                         modifier = Modifier
@@ -437,56 +452,6 @@ fun HomeContent(
                 )
                 Spacer(modifier = Modifier.height(12.dp))
             }
-        }
-    }
-}
-
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-fun VideoThumbnailBox(
-    imageData: Any?,
-    isAudio: Boolean = false,
-    size: Dp = 80.dp
-) {
-    Box(
-        modifier = Modifier
-            .size(size)
-            .clip(RoundedCornerShape(8.dp))
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)),
-        contentAlignment = Alignment.Center
-    ) {
-        if (isAudio) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_earphone),
-                contentDescription = "No Thumbnail",
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                modifier = Modifier.size((size.value * 0.4f).dp)
-            )
-        } else {
-            Icon(
-                imageVector = Icons.Filled.PlayArrow,
-                contentDescription = "No Thumbnail",
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                modifier = Modifier.size((size.value * 0.4f).dp)
-            )
-        }
-
-        val hasData = when (imageData) {
-            is String -> imageData.isNotBlank()
-            is Uri -> imageData != Uri.EMPTY
-            else -> imageData != null
-        }
-
-        if (hasData) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(imageData)
-                    .crossfade(true)
-                    .build(),
-                contentDescription = "Video Thumbnail",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
         }
     }
 }
@@ -511,7 +476,7 @@ fun ActiveDownloadCard(downloadState: DownloadState, url: String, viewModel: Hom
             size = 80.dp
         )
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(14.dp))
 
         Column(modifier = Modifier.weight(1f)) {
             val (titleText, titleColor) = when (downloadState) {
@@ -519,14 +484,12 @@ fun ActiveDownloadCard(downloadState: DownloadState, url: String, viewModel: Hom
                 is DownloadState.Downloading -> "Downloading..." to MaterialTheme.colorScheme.primary
                 is DownloadState.Success -> "Completed" to MaterialTheme.colorScheme.onSurface
                 is DownloadState.Error -> "Failed" to MaterialTheme.colorScheme.error
-                is DownloadState.Cancelled -> "Cancelled" to MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                is DownloadState.Cancelled -> "Cancelled" to MaterialTheme.colorScheme.onSurfaceVariant
             }
 
             Text(
                 text = titleText,
-                fontWeight = FontWeight.Bold,
-                fontSize = 14.sp,
-                lineHeight = 18.sp,
+                style = MaterialTheme.typography.titleSmall,
                 color = titleColor
             )
             Spacer(modifier = Modifier.height(2.dp))
@@ -534,57 +497,52 @@ fun ActiveDownloadCard(downloadState: DownloadState, url: String, viewModel: Hom
                 text = url,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                fontSize = 12.sp,
-                lineHeight = 16.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             if (isDownloading) {
                 val state = downloadState as DownloadState.Downloading
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 LinearProgressIndicator(
                     progress = { state.progress },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp)),
+                        .height(3.dp)
+                        .clip(CircleShape),
                     color = MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+                    trackColor = MaterialTheme.colorScheme.outlineVariant
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = state.status,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
-                    fontFamily = FontFamily.Monospace,
+                    style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else if (downloadState is DownloadState.Error) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = downloadState.message,
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp,
-                    color = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.error.copy(alpha = 0.85f),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Filled.Info,
+                        painter = painterResource(id = R.drawable.hi_info),
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                        modifier = Modifier.size(12.dp)
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = "Tip: Try toggling VPN ON/OFF or Wi-Fi/Data if download fails.",
-                        fontSize = 11.sp,
-                        lineHeight = 14.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -593,24 +551,35 @@ fun ActiveDownloadCard(downloadState: DownloadState, url: String, viewModel: Hom
         }
 
         if (isFinished) {
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(4.dp))
             IconButton(onClick = { viewModel.resetState(url) }) {
-                Icon(Icons.Filled.Close, contentDescription = "Dismiss", tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
+                Icon(
+                    painter = painterResource(id = R.drawable.hi_cancel),
+                    contentDescription = "Dismiss",
+                    modifier = Modifier.size(20.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         } else {
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(4.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (isDownloading) {
                     IconButton(onClick = { viewModel.pauseDownload(context.applicationContext, url) }) {
                         Icon(
-                            painter = painterResource(id = R.drawable.ic_pause),
+                            painter = painterResource(id = R.drawable.hi_pause),
                             contentDescription = "Pause",
+                            modifier = Modifier.size(20.dp),
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
                 IconButton(onClick = { viewModel.cancelDownload(context.applicationContext, url) }) {
-                    Icon(Icons.Filled.Close, contentDescription = "Cancel", tint = MaterialTheme.colorScheme.error)
+                    Icon(
+                        painter = painterResource(id = R.drawable.hi_cancel),
+                        contentDescription = "Cancel",
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.error
+                    )
                 }
             }
         }
@@ -621,7 +590,7 @@ fun ActiveDownloadCard(downloadState: DownloadState, url: String, viewModel: Hom
 fun InitializingCard() {
     val infiniteTransition = rememberInfiniteTransition(label = "pulse")
     val alpha by infiniteTransition.animateFloat(
-        initialValue = 0.3f,
+        initialValue = 0.4f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
             animation = tween(1000, easing = LinearEasing),
@@ -632,7 +601,8 @@ fun InitializingCard() {
 
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -641,13 +611,13 @@ fun InitializingCard() {
             horizontalArrangement = Arrangement.Center
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_package),
+                painter = painterResource(id = R.drawable.hi_package),
                 contentDescription = "Extracting",
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(20.dp)
             )
             Spacer(modifier = Modifier.width(12.dp))
-            Text("Preparing engine...", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+            Text("Preparing engine...", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
         }
     }
 }
