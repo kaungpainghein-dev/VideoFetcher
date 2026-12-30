@@ -12,10 +12,10 @@
 </div>
 
 <p align="center">
-  <img src="assets/home(light).jpg" width="190" alt="Home (Light)" />
-  <img src="assets/home(dark).jpg" width="190" alt="Home (Dark)" />
-  <img src="assets/QuickShareTab.jpg" width="190" alt="Quick Share" />
-  <img src="assets/filesTab.jpg" width="190" alt="Files Tab" />
+  <img src="assets/home(light).png" width="190" alt="Home (Light)" />
+  <img src="assets/home(dark).png" width="190" alt="Home (Dark)" />
+  <img src="assets/QuickShareTab.png" width="190" alt="Quick Share" />
+  <img src="assets/filesTab.png" width="190" alt="Files Tab" />
 </p>
 
 VideoFetcher was built for the community of privacy seekers. In a world full of tracking and subscriptions, tools like this should be free, safe, and truly yours.
