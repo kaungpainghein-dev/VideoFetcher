@@ -109,8 +109,8 @@ To avoid memory leaks, lifecycle issues, and the rigidity of static singletons, 
 The application employs dynamic User-Agent switching to optimize both user experience during manual login and yt-dlp's scraping reliability. This is governed by the `UserAgentManager`.
 
 *   **Mobile UA (Default for Web Views):** When a user opens the In-App Browser to log into a platform, they are served a Mobile User-Agent. This ensures they receive a touch-friendly, responsive login screen.
-*   **Desktop UA (Scraping Fallback):** For specific domains where mobile scraping is unreliable, the app switches to a Desktop User-Agent.
-*   **Facebook Specifics:** Facebook is strictly hardcoded to use the `DESKTOP_USER_AGENT` for all yt-dlp scraping sessions (both authenticated and unauthenticated). This is because yt-dlp's extractors are optimized for parsing Facebook's desktop HTML structure.
+*   **Desktop UA (Scraping Fallback):** For specific domains where mobile scraping is unreliable, `UserAgentManager` switches to a Desktop User-Agent.
+*   **Facebook Specifics:** `UserAgentManager` hardcodes `DESKTOP_USER_AGENT` for Facebook scraping sessions. Note that `YoutubeDlRequestFactory` currently only passes `--user-agent` to `yt-dlp` when `hasCookies` is `true`—unauthenticated requests let `yt-dlp` use its built-in default UA (so extractors such as public Instagram reels keep working).
 *   **Persistence:** User-Agents are saved per-domain and backed up to a `.useragent/` folder in the user's custom storage directory via SAF (Storage Access Framework).
 
 ## 4. Cookie Management & Persistence
@@ -123,3 +123,11 @@ Handling authenticated sessions is critical for bypassing age restrictions, priv
     2.  **External Backup:** Cookies are simultaneously synced to a hidden `.cookies/` directory inside the user's chosen external Download folder. 
 *   **User Control:** The bi-directional sync ensures that if the app is uninstalled or data is cleared, the user does not lose their authenticated sessions. Conversely, if a user manually drops a valid `cookies.txt` file into the `.cookies/` folder using a File Manager, the app will automatically ingest it on the next launch.
 *   **Privacy:** Users are encouraged to minimize cookie usage (especially for Meta platforms) unless absolutely necessary, and can wipe domain-specific sessions directly from the app's UI.
+
+## 5. Additional Active Components
+
+*   **`DownloadService`:** Foreground service executing downloads via `YoutubeDL` + `FFmpeg` (max 3 parallel jobs, `.vdf_temp/` staging, MP4/M4A/MP3 audio tiers, thumbnail embedding & caching).
+*   **`YoutubeDlRequestFactory`:** Centralizes `YoutubeDLRequest` flags (`--no-playlist`, `--no-warnings`, `--buffer-size 64K`, `--force-ipv4` for non-Instagram, cookies, authenticated User-Agent, and SSL/generic-extractor speed toggles).
+*   **`EngineUpdateManager` & `EngineUpdateDialog`:** In-app `yt-dlp` release checker and updater (with `ghproxy.net` fallback).
+*   **`QuickDownloadActivity` / `QuickShareScreen` / `QuickShareViewModel`:** Share-sheet bottom sheet entry point that hands downloads off to `DownloadService`.
+*   **`BrowserScreen` & `CookieManagementScreen`:** In-app login WebView and saved-cookie management UI.

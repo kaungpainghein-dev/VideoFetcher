@@ -1,11 +1,22 @@
 
   
-# VideoFetcher
- <a href="https://github.com/yt-dlp/yt-dlp">
- <img src="https://img.shields.io/badge/Powered_by-yt--dlp-red?style=for-the-badge" alt="yt-dlp" />
- </a> 
- <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge" alt="License: MIT" /></a>
+<div align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="VideoFetcher Logo" />
+  <h1>VideoFetcher</h1>
+  <p>A 100% local, private Android video &amp; audio downloader powered by <code>yt-dlp</code> and <code>FFmpeg</code>.</p>
+  <p>
+    <a href="https://github.com/yt-dlp/yt-dlp"><img src="https://img.shields.io/badge/Powered_by-yt--dlp-000000?style=flat&logo=youtube&logoColor=FF0000" alt="yt-dlp" /></a>
+    <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-333333?style=flat" alt="License: MIT" /></a>
+    <img src="https://img.shields.io/badge/Platform-Android-000000?style=flat&logo=android&logoColor=3DDC84" alt="Android" />
+  </p>
+</div>
 
+<p align="center">
+  <img src="assets/home(light).jpg" width="190" alt="Home (Light)" />
+  <img src="assets/home(dark).jpg" width="190" alt="Home (Dark)" />
+  <img src="assets/QuickShareTab.jpg" width="190" alt="Quick Share" />
+  <img src="assets/filesTab.jpg" width="190" alt="Files Tab" />
+</p>
 
 VideoFetcher was built for the community of privacy seekers. In a world full of tracking and subscriptions, tools like this should be free, safe, and truly yours.
 
@@ -18,12 +29,21 @@ VideoFetcher acts entirely on your device. Every URL analysis, metadata fetch, a
 ## ✨ Features
 * **Universal Media Extraction:** Download video, audio, and metadata from thousands of websites including YouTube, Twitter, Instagram, TikTok, and more, powered directly by `yt-dlp`.
 
-* **Background Queueing Service:** A robust foreground service that manages parallel downloads and queues seamlessly in the background. Downloads survive and continue even if you close the application.
+* **Audio-Only Downloads:** Extract audio as **M4A** (best quality) or **MP3** (`320K` High Quality, `192K` Standard, `128K` Fast) with embedded cover thumbnails.
+
+* **Background Queueing Service:** A robust foreground service that manages parallel downloads (up to 3 active jobs) and queues seamlessly in the background. Downloads survive and continue even if you close the application.
+
 * **Direct Native Share Integration:** Trigger downloads directly from other apps via Android's native share menu (`Intent.ACTION_SEND`). Our headless Quick Share sheet fetches metadata and starts the download without ever opening the main app.
-* **Embedded Metadata & Thumbnails:** Utilizes bundled `FFmpeg` binaries to automatically fetch high-quality thumbnails and directly embed them (along with other media tags) into the final MP4 container for perfect Android Gallery support.
+
+* **Embedded Metadata & Thumbnails:** Utilizes bundled `FFmpeg` binaries to automatically fetch thumbnails, convert WebP to JPG, and embed them into downloaded files for clean Gallery and music player support.
+
 * **Smart Resolution Bucketing:** The app automatically analyzes raw server qualities and maps complex resolutions into familiar UI tiers (4K, 2K, 1080p, 720p) for easy selection.
-* **Custom SAF Storage:** Select any folder on your device or external SD Card securely via the Android Storage Access Framework (SAF). We strictly avoid requesting invasive `MANAGE_EXTERNAL_STORAGE` permissions.
-* **Customizable Cookies & User-Agents:** Bypass geo-blocks, login walls, age-restrictions, and aggressive bot detection by injecting `.txt` Netscape format cookies and assigning custom HTTP User-Agents tailored to specific domains. All configurations are stored locally in the app's `.cookies` folder, giving you full freedom to easily change, edit, or swap them out whenever you want!
+
+* **In-App `yt-dlp` Updater:** Checks GitHub releases and updates the bundled `yt-dlp` binary directly inside the app (with CDN mirror fallback), keeping extractors working without reinstalling the APK.
+
+* **Custom SAF Storage:** Select any folder on primary external storage securely via the Android Storage Access Framework (SAF). We strictly avoid requesting invasive `MANAGE_EXTERNAL_STORAGE` permissions.
+
+* **In-App Cookie Browser & User-Agents:** Log in directly inside the app or inject `.txt` Netscape format cookies and domain-specific HTTP User-Agents to bypass geo-blocks, login walls, and age restrictions. Backups are synced locally to the `.cookies` and `.useragent` folders inside your chosen download directory.
 
 ## ⚠️ Caution About Cookies
 Using account cookies is entirely at your own risk. When cookies are attached, `yt-dlp` mimics your personal digital identity during requests. Social platforms (especially Meta / Facebook) actively detect automated traffic. **Testing has shown Facebook issuing "Automation Detected" warnings within 3 to 4 days of usage, which can lead to permanent account bans.** Please use cookies with extreme caution and delete them when no longer needed.
