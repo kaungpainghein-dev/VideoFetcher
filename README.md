@@ -3,7 +3,7 @@
 <div align="center">
   <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="VideoFetcher Logo" />
   <h1>VideoFetcher</h1>
-  <p>A 100% local, private Android video &amp; audio downloader powered by <code>yt-dlp</code> and <code>FFmpeg</code>.</p>
+  <p>A 100% local, private Android video &amp; audio downloader powered by an updatable <code>yt-dlp</code> engine and <code>FFmpeg</code>.</p>
   <p>
     <a href="https://github.com/yt-dlp/yt-dlp"><img src="https://img.shields.io/badge/Powered_by-yt--dlp-000000?style=flat&logo=youtube&logoColor=FF0000" alt="yt-dlp" /></a>
     <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-333333?style=flat" alt="License: MIT" /></a>
@@ -50,8 +50,11 @@ Using account cookies is entirely at your own risk. When cookies are attached, `
 
 ## 🛠️ Tech Stack & Libraries
 VideoFetcher is made possible thanks to incredible open-source projects:
-* **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**: The incredible open-source core powering all extractions.
+* **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**: The incredible open-source core powering all extractions (updatable directly inside the app).
 * **[YoutubeDL-Android](https://github.com/junkfood02/youtubedl-android)**: (by junkfood02) Provides the Android bindings and FFmpeg binaries.
+
+## 🏗️ Architecture
+For details on the layered architecture, manual DI (`AppContainer`), User-Agent policy, and cookie syncing, see [project_architecture.md](project_architecture.md).
 ## 🤚 Limitations
 * **No playlist support:** The current version does not support downloading playlists. Only individual media URLs are supported.
 
